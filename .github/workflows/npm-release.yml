@@ -185,12 +185,13 @@ jobs:
             echo "Tag $tag already exists" >&2
             exit 1
           fi
+          dist_tag=latest
           case "$version" in
-            *-*) echo "DIST_TAG=beta" >> "$GITHUB_ENV" ;;
-            *)   echo "DIST_TAG=latest" >> "$GITHUB_ENV" ;;
+            *-*) dist_tag=beta ;;
           esac
+          echo "DIST_TAG=$dist_tag" >> "$GITHUB_ENV"
           echo "TAG=$tag" >> "$GITHUB_ENV"
-          echo "Would release $tag (dist-tag $DIST_TAG), dry-run=$DRY"
+          echo "Would release $tag (dist-tag $dist_tag), dry-run=$DRY"
           if [ "$DRY" = "true" ]; then
             exit 0
           fi
